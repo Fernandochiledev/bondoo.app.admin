@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Plus, Edit2, Trash2, X, Loader2, AlertCircle, RefreshCw } from 'lucide-react';
+import { Plus, Edit2, X, Loader2, AlertCircle, RefreshCw } from 'lucide-react';
 import { apiService } from '../services/api';
 import './Views.css';
 
@@ -75,17 +75,6 @@ export const PacksView = () => {
     }
   };
 
-  const handleDelete = async (id: string) => {
-    if (window.confirm('¿Estás seguro de eliminar este pack?')) {
-      try {
-        await apiService.delete('/bondoo/packs', id);
-        fetchPacks();
-      } catch (error) {
-        alert('Error eliminando pack');
-      }
-    }
-  };
-
   if (loading) return <div className="loading-state"><Loader2 className="animate-spin" /> Cargando packs...</div>;
 
   if (error) {
@@ -139,7 +128,6 @@ export const PacksView = () => {
                 <td>{pack.frName}</td>
                 <td>
                   <button className="btn-icon btn-edit" onClick={() => handleOpenModal(pack)}><Edit2 size={16} /></button>
-                  <button className="btn-icon btn-delete" onClick={() => handleDelete(pack.packId)}><Trash2 size={16} /></button>
                 </td>
               </tr>
             ))}

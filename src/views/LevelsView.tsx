@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Plus, Edit2, Trash2, X, Loader2, AlertCircle, RefreshCw } from 'lucide-react';
+import { Plus, Edit2, X, Loader2, AlertCircle, RefreshCw } from 'lucide-react';
 import { apiService } from '../services/api';
 import './Views.css';
 
@@ -70,17 +70,6 @@ export const LevelsView: React.FC = () => {
     }
   };
 
-  const handleDelete = async (id: string) => {
-    if (window.confirm('¿Estás seguro de eliminar este nivel?')) {
-      try {
-        await apiService.delete('/bondoo/levels', id);
-        fetchLevels();
-      } catch (error) {
-        alert('Error eliminando nivel');
-      }
-    }
-  };
-
   if (loading) return <div className="loading-state"><Loader2 className="animate-spin" /> Cargando niveles...</div>;
 
   if (error) {
@@ -132,7 +121,6 @@ export const LevelsView: React.FC = () => {
                 <td>{level.frName}</td>
                 <td>
                   <button className="btn-icon btn-edit" onClick={() => handleOpenModal(level)}><Edit2 size={16} /></button>
-                  <button className="btn-icon btn-delete" onClick={() => handleDelete(level.nivelId)}><Trash2 size={16} /></button>
                 </td>
               </tr>
             ))}

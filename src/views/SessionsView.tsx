@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Trash2, Eye, Loader2, AlertCircle, RefreshCw } from 'lucide-react';
+import { Eye, Loader2, AlertCircle, RefreshCw } from 'lucide-react';
 import { apiService } from '../services/api';
 import './Views.css';
 
@@ -31,17 +31,6 @@ export const SessionsView = () => {
       setError(err.message || 'Error al conectar con la API de sesiones');
     } finally {
       setLoading(false);
-    }
-  };
-
-  const handleDelete = async (id: string) => {
-    if (window.confirm('¿Estás seguro de eliminar esta sesión?')) {
-      try {
-        await apiService.delete('/bondoo/sessions', id);
-        fetchSessions();
-      } catch (error) {
-        alert('Error eliminando sesión');
-      }
     }
   };
 
@@ -93,7 +82,6 @@ export const SessionsView = () => {
                 <td>{session.createdAt}</td>
                 <td>
                   <button className="btn-icon" title="Ver detalles"><Eye size={16} /></button>
-                  <button className="btn-icon btn-delete" onClick={() => handleDelete(session.sessionId)}><Trash2 size={16} /></button>
                 </td>
               </tr>
             ))}

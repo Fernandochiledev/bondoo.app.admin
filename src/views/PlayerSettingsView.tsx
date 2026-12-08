@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Plus, Edit2, Trash2, X, Loader2, AlertCircle, RefreshCw } from 'lucide-react';
+import { Plus, Edit2, X, Loader2, AlertCircle, RefreshCw } from 'lucide-react';
 import { apiService } from '../services/api';
 import './Views.css';
 
@@ -76,17 +76,6 @@ export const PlayerSettingsView = () => {
     }
   };
 
-  const handleDelete = async (id: string) => {
-    if (window.confirm('¿Estás seguro de eliminar este ajuste?')) {
-      try {
-        await apiService.delete('/bondoo/player-settings', id);
-        fetchSettings();
-      } catch (error) {
-        alert('Error eliminando ajuste');
-      }
-    }
-  };
-
   if (loading) return <div className="loading-state"><Loader2 className="animate-spin" /> Cargando ajustes...</div>;
 
   if (error) {
@@ -146,7 +135,6 @@ export const PlayerSettingsView = () => {
                 <td>{setting.frName}</td>
                 <td>
                   <button className="btn-icon btn-edit" onClick={() => handleOpenModal(setting)}><Edit2 size={16} /></button>
-                  <button className="btn-icon btn-delete" onClick={() => handleDelete(setting.playerSettingId)}><Trash2 size={16} /></button>
                 </td>
               </tr>
             ))}

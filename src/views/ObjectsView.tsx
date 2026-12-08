@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { Plus, Edit2, Trash2, X, Loader2, AlertCircle, RefreshCw, Download, Upload } from 'lucide-react';
+import { Plus, Edit2, X, Loader2, AlertCircle, RefreshCw, Download, Upload } from 'lucide-react';
 import * as XLSX from 'xlsx';
 import { apiService } from '../services/api';
 import './Views.css';
@@ -129,17 +129,6 @@ export const ObjectsView = () => {
     }
   };
 
-  const handleDelete = async (id: string) => {
-    if (window.confirm('¿Estás seguro de eliminar este objeto?')) {
-      try {
-        await apiService.delete('/bondoo/object', id);
-        fetchObjects();
-      } catch (error) {
-        alert('Error eliminando objeto');
-      }
-    }
-  };
-
   if (loading) return <div className="loading-state"><Loader2 className="animate-spin" /> Cargando objetos...</div>;
 
   if (error) {
@@ -212,7 +201,6 @@ export const ObjectsView = () => {
                 <td>{obj.frObject}</td>
                 <td>
                   <button className="btn-icon btn-edit" onClick={() => handleOpenModal(obj)}><Edit2 size={16} /></button>
-                  <button className="btn-icon btn-delete" onClick={() => handleDelete(obj.objectId)}><Trash2 size={16} /></button>
                 </td>
               </tr>
             ))}

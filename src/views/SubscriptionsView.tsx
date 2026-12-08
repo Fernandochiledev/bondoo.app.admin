@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Trash2, Loader2, AlertCircle, RefreshCw } from 'lucide-react';
+import { Loader2, AlertCircle, RefreshCw } from 'lucide-react';
 import { apiService } from '../services/api';
 import './Views.css';
 
@@ -32,17 +32,6 @@ export const SubscriptionsView = () => {
       setError(err.message || 'Error al conectar con la API de suscripciones');
     } finally {
       setLoading(false);
-    }
-  };
-
-  const handleDelete = async (id: string) => {
-    if (window.confirm('¿Estás seguro de eliminar este registro de pago?')) {
-      try {
-        await apiService.delete('/bondoo/suscriptions-pays', id);
-        fetchPayments();
-      } catch (error) {
-        alert('Error eliminando pago');
-      }
     }
   };
 
@@ -82,7 +71,6 @@ export const SubscriptionsView = () => {
               <th>Proveedor</th>
               <th>Fecha</th>
               <th>Monto</th>
-              <th>Acciones</th>
             </tr>
           </thead>
           <tbody>
@@ -94,9 +82,6 @@ export const SubscriptionsView = () => {
                 <td>{pay.provider}</td>
                 <td>{pay.date}</td>
                 <td>{pay.amount}</td>
-                <td>
-                  <button className="btn-icon btn-delete" onClick={() => handleDelete(pay.payId)}><Trash2 size={16} /></button>
-                </td>
               </tr>
             ))}
           </tbody>

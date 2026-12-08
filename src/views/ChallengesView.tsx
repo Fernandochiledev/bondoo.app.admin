@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { Plus, Edit2, Trash2, X, Loader2, AlertCircle, RefreshCw, Download, Upload, Search, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Plus, Edit2, X, Loader2, AlertCircle, RefreshCw, Download, Upload, Search, ChevronLeft, ChevronRight } from 'lucide-react';
 import * as XLSX from 'xlsx';
 import { apiService } from '../services/api';
 import './Views.css';
@@ -218,17 +218,6 @@ export const ChallengesView = () => {
     }
   };
 
-  const handleDelete = async (id: string) => {
-    if (window.confirm('¿Estás seguro de eliminar este desafío?')) {
-      try {
-        await apiService.delete('/bondoo/challenges', id);
-        fetchChallenges();
-      } catch (error) {
-        alert('Error eliminando desafío');
-      }
-    }
-  };
-
   if (loading) return <div className="loading-state"><Loader2 className="animate-spin" /> Cargando desafíos...</div>;
 
   if (error) {
@@ -420,7 +409,6 @@ export const ChallengesView = () => {
                 <td>{c.duration}s</td>
                 <td>
                   <button className="btn-icon btn-edit" onClick={() => handleOpenModal(c)}><Edit2 size={16} /></button>
-                  <button className="btn-icon btn-delete" onClick={() => handleDelete(c.challengeId)}><Trash2 size={16} /></button>
                 </td>
               </tr>
             ))}

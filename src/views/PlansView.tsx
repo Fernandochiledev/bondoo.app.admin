@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { Plus, Edit2, Trash2, X, Loader2, AlertCircle, RefreshCw, Download, Upload } from 'lucide-react';
+import { Plus, Edit2, X, Loader2, AlertCircle, RefreshCw, Download, Upload } from 'lucide-react';
 import * as XLSX from 'xlsx';
 import { apiService } from '../services/api';
 import './Views.css';
@@ -135,17 +135,6 @@ export const PlansView = () => {
     }
   };
 
-  const handleDelete = async (id: string) => {
-    if (window.confirm('¿Estás seguro de eliminar este plan de país?')) {
-      try {
-        await apiService.delete('/bondoo/countries', id);
-        fetchPlans();
-      } catch (error) {
-        alert('Error eliminando plan');
-      }
-    }
-  };
-
   const handleCellEdit = (plan: CountryPlan, field: keyof CountryPlan) => {
     setEditingCell({ id: plan.countryId, field });
     setEditValue(plan[field] as string | number);
@@ -274,7 +263,6 @@ export const PlansView = () => {
                   <td>{renderCell('allInclusivePlanCost', 'number')}</td>
                   <td>
                     <button className="btn-icon btn-edit" onClick={() => handleOpenModal(plan)}><Edit2 size={16} /></button>
-                    <button className="btn-icon btn-delete" onClick={() => handleDelete(plan.countryId)}><Trash2 size={16} /></button>
                   </td>
                 </tr>
               );
